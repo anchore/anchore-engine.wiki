@@ -72,7 +72,7 @@ If we attempted to add a tag that mapped to the same image, for example `docker.
     Full Tag: docker.io/library/mysql:latest
 
 
-To manage the Docker Registries that the Anchore Engine works with refer to : Registries
+To manage the Docker Registries that the Anchore Engine works with refer to : [Registries](https://github.com/anchore/anchore-engine/wiki/Registries)
 Or continue to Working with images 
 
 
