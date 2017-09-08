@@ -73,8 +73,8 @@ If we attempted to add a tag that mapped to the same image, for example `docker.
 
 
 To manage the Docker Registries that the Anchore Engine works with refer to : [Registries](https://github.com/anchore/anchore-engine/wiki/Registries)
-Or continue to Working with images 
 
+Or continue to [Working with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images)
 
 
 
