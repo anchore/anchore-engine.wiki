@@ -27,3 +27,55 @@ Rather than passing these parameters for every call to the cli they can be store
 
 All examples in the documentation will presume that the environment variables has been configured with the appropriate URL, username and password.
 
+## Anchore Engine Initialization
+When the Anchore Engine runs it will begin to synchronize security feed data from Anchore's SaaS service. [CVE](http://cve.mitre.org/) data for Linux distributions such as Alpine, CentOS, Debian, Oracle, Red Hat and Ubuntu will be downloaded. The initial sync may take over 10 minutes depending on the speed of your network connection. 
+During this time images may be queued for analysis however the analysis will not be completed until full CVE data has been downloaded.
+
+## Adding images to Anchore Engine
+
+The `image add` command instructs the Anchore Engine to pull(download) and analyze an image from a registry.
+
+    anchore-cli image add docker.io/library/alpine:latest
+
+The Anchore Engine will attempt to retrieve metadata about the image from the Docker registry and if successful will initiate a pull of the image and queue the image for analysis.
+The command woull output details about the image including the image digest, image ID, and full name of the image.
+
+    Image Digest: sha256:96edf37370df96d2a4ee1715cc5c7820a0ec6286551a927981ed50f0273d9b43
+    Analysis Status: not_analyzed
+    Image Type: docker
+    Dockerfile: None
+    Image ID: c73c7527c03a13729a6bba88a3251c95629e8036c0ccf17dadefb4c5f077a315
+
+    Full Tag: docker.io/library/mysql:latest
+
+For an image that has not yet been analyzed the status will appear as _not_analyzed_ once the image has been downloaded it will be queued for analysis. When the analysis begins the status will be updated to _analyzing_ after which the status will update to _analyzed_.
+
+The image type is shown as `docker`, future releases will support the analysis of OCI formatted images.
+
+If the Dockerfile is available then it can be specified as an optional command line argument. The Anchore Engine will attempt to derive the Dockerfile from the image however using the original Dockerfile add extra metadata to Anchore's analysis that can be leveraged in image analysis and policy evaluation.
+
+    anchore-cli image add myrepo.example.com:5000/app/webapp:latest --dockerfile=/path/to/Dockerfile
+
+
+## Image Tags
+
+In the previous example we added `docker.io/library/mysql:latest` which, at the time of writing, had the following image ID: `c73c7527c03a13729a6bba88a3251c95629e8036c0ccf17dadefb4c5f077a315`
+
+If we attempted to add a tag that mapped to the same image, for example `docker.io/library/mysql:5` the Anchore Engine will detect the duplicate image ID and return a details of all tags matching that image id / digest.
+
+    Image Digest: sha256:96edf37370df96d2a4ee1715cc5c7820a0ec6286551a927981ed50f0273d9b43
+    Analysis Status: analyzed
+    Image Type: docker
+    Dockerfile: None
+    Image ID: c73c7527c03a13729a6bba88a3251c95629e8036c0ccf17dadefb4c5f077a315
+    Full Tag: docker.io/library/mysql:5
+    Full Tag: docker.io/library/mysql:latest
+
+
+
+
+
+
+
+
+
