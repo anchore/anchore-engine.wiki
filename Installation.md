@@ -1,4 +1,4 @@
-# Installation
+# Overview
 
 The Anchore Engine is distributed as a [Docker Image](https://hub.docker.com/r/anchore/anchore-engine/) available from DockerHub. 
 
