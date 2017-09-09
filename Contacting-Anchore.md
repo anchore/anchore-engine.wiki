@@ -1,13 +1,7 @@
 ## Communication Channels
 
-We would love to hear from you!  Our main source of communication is via IRC, where you can talk with Anchore developers and other Anchore users:
+We would love to hear from you!  Our main source of communication is via Slack, where you can talk with Anchore developers and other Anchore users. You can sign up for our Slack community [here](https://anchore.com/opensource/community/#slack).
 
-```
-server: irc.freenode.net
-channel: #anchore
-
-Slack : Sign up [here](https://anchore.com/opensource/community/#slack)
-```
 
 
 ### Bugs and Issues
