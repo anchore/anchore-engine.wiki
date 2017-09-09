@@ -90,3 +90,6 @@ In this case add `--privileged` to the docker run command line.
         -v /var/run/docker.sock:/var/run/docker.sock \
         anchore/anchore-engine:latest
 
+## Next steps
+
+Now that the Anchore Engine is installed and running head over to [Getting Started](https://github.com/anchore/anchore-engine/wiki/Getting-Started)
