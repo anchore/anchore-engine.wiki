@@ -105,11 +105,12 @@ The optional `--show-history` parameter will display all images that have, at an
 
 ## Deleting an Image
 
+The `image del` command deletes the records for a specified image.
+Note: This command only removes references in the Anchore Engine database, the underlying image stored in the container registry will not be deleted.
 
-## Listing Image Content
-
-## Listing Image Vulnerabilities
-
-## Importing Image Analysis Data
+The image to be deleted can be specified in one of the following formats:
+- Image Digest
+- Image ID
+- Registry/repo:tag
 
 
