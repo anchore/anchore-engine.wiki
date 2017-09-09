@@ -32,6 +32,18 @@ In some cases the Image ID cannot be retrieved from the Image registry before th
 
 Passing the `--full` command line parameter will display the Image Digest in addition to the Image ID and analysis status.
 
+Once a Image has been added to the Anchore Engine the engine will monitor the registry for any updates. When an update is detected the Anchore Engine will download and analyze the new image. In this case the Anchore Engine will store data about the current image and the previous image.
+By default the `image list` command will only show the most current image with the specific tag.
+For example:
+    Full Tag                                       Image ID                                                                Analysis Status        
+    docker.io/anchore/app:latest                38fe88a6edbf71e5f8233f877f1a4f61fb842cd8f2bbb8585e8e3e8346d66753        analyzed  
+
+However if there are multiple images with the same TAG passing the `--show-all` parameter will show the other images that were, previously, tagged.
+
+
+    Full Tag                                       Image ID                                                                Analysis Status        
+    docker.io/acathrow/app:latest                16ead39deaa435be6bc40cbd21cf5f1f150c3460a92a77c68d7cb8c183f9c627        analyzed               
+    docker.io/acathrow/app:latest                38fe88a6edbf71e5f8233f877f1a4f61fb842cd8f2bbb8585e8e3e8346d66753        analyzed 
 
 
 ## Getting an Image
