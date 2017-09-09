@@ -114,3 +114,10 @@ The image to be deleted can be specified in one of the following formats:
 - Registry/repo:tag
 
 
+## Next Steps
+
+Once an image has been analyzed by the Anchore Engine you can:
+- [Inspect the image content](https://github.com/anchore/anchore-engine/wiki/Inspecting-Image-Content) to see files, packages and software artifacts
+- [View security vulnerabilities ](https://github.com/anchore/anchore-engine/wiki/Security-Vulnerability-Reporting) in the image
+- [Evaluate the image](https://github.com/anchore/anchore-engine/wiki/Evaluating-Images-against-Policies) against policies you create
+- Subscribe to receive [notifications](https://github.com/anchore/anchore-engine/wiki/Working-with-Subscriptions) when the image is updated, when the policy status changes or when new vulnerabilities are detected.
