@@ -16,4 +16,18 @@ The `CONTENT_TYPE` can be on of the following types:
 * gem: Ruby GEMs
 
 eg.
+
     anchore-cli image content debian:latest files 
+
+The CLI will output a subset of fields from the content view, for example for `files` only the file name and size are displayed. To retrieve the full output the `--json` parameter should be passed.
+
+eg.
+
+    anchore-cli --json content debian:latest files
+
+## Next Steps
+
+
+- [View security vulnerabilities ](https://github.com/anchore/anchore-engine/wiki/Security-Vulnerability-Reporting) in the image
+- [Evaluate the image](https://github.com/anchore/anchore-engine/wiki/Evaluating-Images-against-Policies) against policies you create
+- Subscribe to receive [notifications](https://github.com/anchore/anchore-engine/wiki/Working-with-Subscriptions) when the image is updated, when the policy status changes or when new vulnerabilities are detected.
