@@ -4,6 +4,11 @@ To add an image to Anchore to be Analyzed refer to the [Getting Started](https:/
 
 ## Listing Images
 
+A list of all tags/images analyzed by the Anchore Engine can be obtained by running the following command:
+
+    anchore-cli image list 
+
+
     Full Tag                                       Image ID                                                                
     Analysis Status        
     docker.io/alpine:latest                        7328f6f8b41890597575cbaadc884e7386ae0acc53b747401ebce5cf0d624560        analyzed               
@@ -17,10 +22,22 @@ To add an image to Anchore to be Analyzed refer to the [Getting Started](https:/
     docker.io/ubuntu:latest                        ccc7a11d65b1b5874b65adb4b2387034582d08d65ac1817ebc5fb9be1baa5f88        analyzed               
     registry.access.redhat.com/rhel7:latest        None                                                                    analyzing         
 
+The default output format will list the Full Tag of the image, the Image ID ad the Analysis status of an image. The analysis status will be one of four values:
+* **analyzed** : The image has been analyzed and can be inspected and evaluated.
+* **not_analyzed** : The image has been submitted for analysis but not yet analyzed. Typically seen when the image is queued for analysis
+* **analyzing** : The image is currently being analyzed by the Anchore Engine
+* **analysis_failed** : An error state occurring when the system is unable to download or analyze an image.
+
+In some cases the Image ID cannot be retrieved from the Image registry before the image has been pulled in which case the Image ID will be displayed as _None_ until the image analysis has completed.
+
+Passing the `--full` command line parameter will display the Image Digest in addition to the Image ID and analysis status.
+
+
+
+## Getting an Image
 
 ## Deleting an Image
 
-## Getting an Image
 
 ## Listing Image Content
 
