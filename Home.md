@@ -1,4 +1,6 @@
-The Anchore is a service that can be run on-prem or in the 
+The Anchore Engine is an open source project that prinspection, analysis and certification of conatiner images.
+
+ a service to  is a service that can be run on-prem or in the 
 
 
 
@@ -10,6 +12,6 @@ Inspecting image [contents](https://github.com/anchore/anchore-engine/wiki/Inspe
 [Integrating with Jenkins] https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration
 [Integrating with Kubernetes](https://github.com/anchore/anchore-engine/wiki/Kubernetes-Integration)
 
-[Slack](https://anchore.com/opensource/community/#slack)
+[Contact Anchore](https://github.com/anchore/anchore-engine/wiki/Contacting-Anchore) or head over to [Slack](https://anchore.com/opensource/community/#slack)
 
 
