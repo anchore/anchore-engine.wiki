@@ -2,6 +2,10 @@ The Anchore Engine is an open source project that provides a centralized service
 
 The Anchore engine can be accessed directly through a RESTful API or via the Anchore [CLI](https://github.com/anchore/anchore-cli).  
 
+Using the Anchore Engine, container images can be downloaded from Docker V2 compatible container registries, analyzed and evaluated against user defined policies. 
+
+The Anchore Engine can be [integrated] (https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration)into CI/CD pipelines such as Jenkins
+
  a service to  is a service that can be run on-prem or in the 
 
 
