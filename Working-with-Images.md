@@ -68,8 +68,38 @@ The image can be specified in one of the following formats:
     Full Tag: docker.io/library/debian:latest
 
     
- In this example the Anchore Engine was asked to retrieve details about Image ID `5b712ae16dd7439315462fe0719d87855ea88f4d3ab0461547a089a6a4116109`
-In the output you can see that the image ID has two tags: `debian:latest` and `library/debian:latest` and that the image digest is `sha256:427752aa7da803378f765f5a8efba421df5925cbde8ab011717f3642f406fb15`.
+ In this example you can see that the requested image ID has two tags: `debian:latest` and `library/debian:latest` and that the image digest is `sha256:427752aa7da803378f765f5a8efba421df5925cbde8ab011717f3642f406fb15`.
+
+If the image is requested by tag then the current image with the specified tag is shown.
+
+    $ anchore-cli image get acathrow/app1:latest 
+
+    Image Digest: sha256:14b5e55e31e61d33bb21d3d5d33dbbffd2a374a277f0a433065b57454acdd3a2
+    Analysis Status: analyzed
+    Image Type: docker
+    Dockerfile: None
+    Image ID: 38fe88a6edbf71e5f8233f877f1a4f61fb842cd8f2bbb8585e8e3e8346d66753
+    Full Tag: docker.io/acathrow/test1:latest
+
+
+The optional `--show-history` parameter will display all images that have, at any time, had the specified tag.
+
+    $ anchore-cli image get acathrow/app1:latest --show-history
+
+    Image Digest: sha256:14b5e55e31e61d33bb21d3d5d33dbbffd2a374a277f0a433065b57454acdd3a2
+    Analysis Status: analyzed
+    Image Type: docker
+    Dockerfile: None
+    Image ID: 38fe88a6edbf71e5f8233f877f1a4f61fb842cd8f2bbb8585e8e3e8346d66753
+    Full Tag: docker.io/acathrow/test1:latest
+
+    Image Digest: sha256:dfcf917db6e34ed30375cf8ed0b4e7c897ec1945866e0508bee82469de07d64a
+    Analysis Status: analyzed
+    Image Type: docker
+    Dockerfile: None
+    Image ID: 16ead39deaa435be6bc40cbd21cf5f1f150c3460a92a77c68d7cb8c183f9c627
+    Full Tag: docker.io/acathrow/test1:latest
+
 
 
 
