@@ -2,7 +2,7 @@ If you have not yet installed and started the Anchore Engine please [Start Here]
 
 # Accessing the Anchore Engine
 
-The Anchore engine exposes two RESTful web service: 
+The Anchore engine exposes two RESTful web services: 
 - API Service : The public interface to the Anchore Engine providing APIs to allow management and inspection of images, policies, subscriptions and registries.
 - Kubernetes WebHook : An optional service exposing the Kubernetes [Image Policy WebHook](https://kubernetes.io/docs/admin/admission-controllers/#imagepolicywebhook) API.
 
