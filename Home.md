@@ -11,11 +11,13 @@ The Anchore Engine can be integrated with Kuberenetes using the [image policy we
 * Learn out to [install](https://github.com/anchore/anchore-engine/wiki/Installation) and configure Anchore Engine
 * Read the [getting started guide](https://github.com/anchore/anchore-engine/wiki/Getting-Started) to learn basic commands and start analyzing your images
 
-* [Working with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images)
-* Inspecting image [contents](https://github.com/anchore/anchore-engine/wiki/Inspecting-Image-Content) and [vulnerabilities](https://github.com/anchore/anchore-engine/wiki/Security-Vulnerability-Reporting).
-* [Working with Policies](https://github.com/anchore/anchore-engine/wiki/Working-with-Policies)
-* [Integrating with Jenkins] https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration
-* [Integrating with Kubernetes](https://github.com/anchore/anchore-engine/wiki/Kubernetes-Integration)
+* [Working with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images) to manage images analyzed by Anchore
+* Inspecting image [contents](https://github.com/anchore/anchore-engine/wiki/Inspecting-Image-Content) such as operating system packages, files and software libraries.
+* Report on [vulnerabilities](https://github.com/anchore/anchore-engine/wiki/Security-Vulnerability-Reporting) found within your images.
+* [Work with Policies](https://github.com/anchore/anchore-engine/wiki/Working-with-Policies)
+* [Integrating with Jenkins](https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration) to secure your CI/CD pipeline
+* [Integrate with Kubernetes](https://github.com/anchore/anchore-engine/wiki/Kubernetes-Integration)
+* Manage image [subscriptions](https://github.com/anchore/anchore-engine/wiki/Working-with-Subscriptions) to receive notifications when images are updated, vulnerabilities are detected or an image's policy status is updated.
 
 To get in touch with us for help or to contribute please go to the [Contact Anchore](https://github.com/anchore/anchore-engine/wiki/Contacting-Anchore) page or head over to [Slack](https://anchore.com/opensource/community/#slack)
 
