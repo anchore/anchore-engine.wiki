@@ -11,7 +11,7 @@ The Anchore Engine can be integrated with Kuberenetes using the [image policy we
 * Learn out to [install](https://github.com/anchore/anchore-engine/wiki/Installation) and configure Anchore Engine
 * Read the [getting started guide](https://github.com/anchore/anchore-engine/wiki/Getting-Started) to learn basic commands and start analyzing your images
 
-* [Working with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images) to manage images analyzed by Anchore
+* [Work with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images) to manage images analyzed by Anchore
 * Inspecting image [contents](https://github.com/anchore/anchore-engine/wiki/Inspecting-Image-Content) such as operating system packages, files and software libraries.
 * Report on [vulnerabilities](https://github.com/anchore/anchore-engine/wiki/Security-Vulnerability-Reporting) found within your images.
 * [Work with Policies](https://github.com/anchore/anchore-engine/wiki/Working-with-Policies)
