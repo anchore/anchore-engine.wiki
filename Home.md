@@ -12,6 +12,6 @@ Inspecting image [contents](https://github.com/anchore/anchore-engine/wiki/Inspe
 [Integrating with Jenkins] https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration
 [Integrating with Kubernetes](https://github.com/anchore/anchore-engine/wiki/Kubernetes-Integration)
 
-[Contact Anchore](https://github.com/anchore/anchore-engine/wiki/Contacting-Anchore) or head over to [Slack](https://anchore.com/opensource/community/#slack)
+To get in touch with us for help or to contribute please go to the [Contact Anchore](https://github.com/anchore/anchore-engine/wiki/Contacting-Anchore) page or head over to [Slack](https://anchore.com/opensource/community/#slack)
 
 
