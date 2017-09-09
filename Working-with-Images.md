@@ -35,10 +35,12 @@ Passing the `--full` command line parameter will display the Image Digest in add
 Once a Image has been added to the Anchore Engine the engine will monitor the registry for any updates. When an update is detected the Anchore Engine will download and analyze the new image. In this case the Anchore Engine will store data about the current image and the previous image.
 By default the `image list` command will only show the most current image with the specific tag.
 For example:
+
+
     Full Tag                                       Image ID                                                                Analysis Status        
     docker.io/anchore/app:latest                38fe88a6edbf71e5f8233f877f1a4f61fb842cd8f2bbb8585e8e3e8346d66753        analyzed  
 
-However if there are multiple images with the same TAG passing the `--show-all` parameter will show the other images that were, previously, tagged.
+However if there are multiple images with the same TAG passing the `--show-all` parameter will show all images that have this tag. 
 
 
     Full Tag                                       Image ID                                                                Analysis Status        
@@ -47,6 +49,29 @@ However if there are multiple images with the same TAG passing the `--show-all` 
 
 
 ## Getting an Image
+
+The `image get` command retrieves summary details for a given image.
+The image can be specified in one of the following formats:
+* Image ID : The long form image id. eg. `5b712ae16dd7439315462fe0719d87855ea88f4d3ab0461547a089a6a4116109`
+* Image Digest : The image digest, including algorithm. eg. `sha256:427752aa7da803378f765f5a8efba421df5925cbde8ab011717f3642f406fb15`
+* TAG` : The TAG name, eg. docker.io/library/debian:latest
+
+    $anchore-cli image get 5b712ae16dd7439315462fe0719d87855ea88f4d3ab0461547a089a6a4116109
+
+
+    Image Digest: sha256:427752aa7da803378f765f5a8efba421df5925cbde8ab011717f3642f406fb15
+    Analysis Status: analyzed
+    Image Type: docker
+    Dockerfile: None
+    Image ID: 5b712ae16dd7439315462fe0719d87855ea88f4d3ab0461547a089a6a4116109
+    Full Tag: docker.io/debian:latest
+    Full Tag: docker.io/library/debian:latest
+
+    
+ In this example the Anchore Engine was asked to retrieve details about Image ID `5b712ae16dd7439315462fe0719d87855ea88f4d3ab0461547a089a6a4116109`
+In the output you can see that the image ID has two tags: `debian:latest` and `library/debian:latest` and that the image digest is `sha256:427752aa7da803378f765f5a8efba421df5925cbde8ab011717f3642f406fb15`.
+
+
 
 ## Deleting an Image
 
