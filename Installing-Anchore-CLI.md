@@ -7,13 +7,13 @@ The Anchore CLI is published as a Python Package that can be installed form sour
 
     yum install -y epel-release
     yum install -y python-pip
-    pip install anchore-cli
+    pip install anchorecli
 
 ## Installing Anchore CLI on Debian and Ubuntu
 
     apt-get update 
     apt-get install python-pip
-    pip install anchore-cli 
+    pip install anchorecli 
 
 ## Installing the ANCHORE CLI from source
 
