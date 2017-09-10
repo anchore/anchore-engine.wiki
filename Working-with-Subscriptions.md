@@ -1,6 +1,8 @@
 # Overview 
 The Anchore Engine supports 3 types of subscriptions: Tag Updates, Policy Updates and CVE Updates.
 
+Notifications will be sent over a webhook to an endpoint specified in the Anchore Engine configuration file. 
+
 ## Tag updates
 
 This class of notification is triggered if a new image is tagged with the tag to which you have subscribed.
@@ -96,7 +98,26 @@ SUBSCRIPTION_TYPE should be either
 
 SUBSCRIPTION_KEY should be the name of the subscribed tag. eg. `docker.io/ubuntu:latest`
 
+# WebHook Configuration
 
+Webhooks are 
+
+
+    
+    webhooks:
+      webhook_user: 'user'
+      webhook_pass: 'pass'
+      ssl_verify: False
+      general:
+        url: 'http://localhost:9090/general/<notification_type>/<userId>'
+      policy_eval:
+        url: 'http://localhost:9090/policy_eval/<userId>'
+        webhook_user: 'mehuser'
+        webhook_pass: 'mehpass'
+
+      error_event:
+        url: 'http://localhost:9090/error_event/'
+\
 
 
 
