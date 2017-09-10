@@ -93,3 +93,5 @@ In this case add `--privileged` to the docker run command line.
 ## Next steps
 
 Now that the Anchore Engine is installed and running head over to [Getting Started](https://github.com/anchore/anchore-engine/wiki/Getting-Started)
+
+**Note:** When the Anchore Engine is launched for the first time it will synchronize feed data such as operating system vulnerabilities/CVEs from the Anchore service. The first sync may take 5 to 10 minutes based on the speed of your network connection. During this time any images added to the Anchore Engine will be queued up and analyzed immediately following the first sync.
