@@ -1,5 +1,11 @@
 # Overview
 
+Policy Bundle
+The Anchore Engine reads policies stored in a _Policy Bundle_ that contain:
+* Policies
+* Whitelists
+* Mappings
+
 ## Policies
 
 A policy is made up from a set of rules that are used to perform an evaluation a container image. These rules can include checks on security vulnerabilities, package whitelists, blacklists, configuration file contents, presence of credentials in image, manifest changes, exposed ports or any user defined checks. These policies can applied globally or customized for specific images or categories of applications.
@@ -14,11 +20,42 @@ An image that passes your policy may still produce warnings that you may wish to
 A policy is comprised of one or more rules, which are also called _gates_.
 Each rule is configured with a check to perform, for example ‘check if blacklisted package openssh-server present’. The author or the policy defines the action to take based on that result.
 
-### Mapping
+## Mapping
 
-The Plicy bundThe Mapping Editor creates rules that define which policies and whitelists should be used to perform the policy evaluation of an image based on the registry, repository name and tag of a given image.
-Using the Anchore Navigator organizations can set up multiple different policies that will be used on different images based on use case.
+The Policy Mapping defines which policies and whitelists should be used to perform the policy evaluation based on the registry, repository name and tag of a given image.
+Using Policy Mapping you can set up multiple different policies that will be used on different images based on use case.
 For example the policy applied to a web facing service may have different security and operational best practices rules than a database backend service.
-Mappings are setup based on the Registry, Repository and Tag of an image.
-Each field supports wildcards.
+
+# Creating Policies.
+
+The Anchore Engine includes a default policy that performs basic CVE checks. More advanced policies can be created using the [Anchore Navigator](https://anchore.io).
+Anchore Navigator is a service that provides image discovery, analysis and basic notifications for free. A paid tier opens up other features such as a support for private repositories and more advanced notifications.
+
+The Policy Editor is currently a paid feature of the Navigator however the policy editor will be added to the free tier in October. Until then a free trial can be started, without requiring a credit card, which will open up the paid features such as the policy editor for 30 days until, by which time the Policy Editor will be opened up for use for the free tier.
+
+Help for the Policy Editor can be found in the [online documentation](https://anchore.com/docs/).
+
+# Managing Policies
+
+Policies can be managed using the REST API or the `anchore-cli policy` command.
+
+## Adding Policies from CLI
+
+The `anchore-cli` tool allows you to upload policy bundles to the Anchore Engine.
+Policy bundles can be created manually or downloaded from the Anchore Navigator. See: [Policy Editor](https://anchore.com/docs/policies/)
+
+    anchore-cli policy add /path/to/policy/bundle.json
+
+## Adding Policies from the Anchore Navigator
+
+The Anchore Engine can be configured to automatically download policy bundles from the Anchore Navigator. Once configured any changes made to policies, whitelists or mappings will be synchronized to the Anchore Engine.
+
+To enable automatic policy synchronization refer to the [installation page](https://github.com/anchore/anchore-engine/wiki/Installation) - configuration section 3.
+By default policy bundled will be synchronized every 5 minutes. The update frequency can be configured in the Anchore Engine configuration file `config.yaml' with the `services.catalog.cycle_times.policy_bundle_sync.` option.
+
+
+
+
+
+
 
