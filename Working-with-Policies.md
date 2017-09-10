@@ -51,7 +51,7 @@ Policy bundles can be created manually or downloaded from the Anchore Navigator.
 The Anchore Engine can be configured to automatically download policy bundles from the Anchore Navigator. Once configured any changes made to policies, whitelists or mappings will be synchronized to the Anchore Engine.
 
 To enable automatic policy synchronization refer to the [installation page](https://github.com/anchore/anchore-engine/wiki/Installation) - configuration section 3.
-By default policy bundled will be synchronized every 5 minutes. The update frequency can be configured in the Anchore Engine configuration file `config.yaml' with the `services.catalog.cycle_times.policy_bundle_sync.` option.
+By default policy bundled will be synchronized every 5 minutes. The update frequency can be configured in the Anchore Engine configuration file `config.yaml` by changing the `services.catalog.cycle_times.policy_bundle_sync.` option.
 
 
 
