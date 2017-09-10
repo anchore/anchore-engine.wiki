@@ -90,6 +90,17 @@ In this case add `--privileged` to the docker run command line.
         -v /var/run/docker.sock:/var/run/docker.sock \
         anchore/anchore-engine:latest
 
+## Running Anchore Engine on Docker for Mac
+
+If you are running Anchore Engine using [Docker for Mac](https://www.docker.com/docker-mac) then it is recommended that a minimum of 4GB of RAM is allocated to Docker for Mac.
+1. Click on the Moby (Whale) icon on the right side of the menu bar.
+2. Select _Preferences_ 
+3. Select _Advanced_
+4. Increase _Memory_ to at least 4GB
+5. Press _Apply & Restart_
+
+
+
 ## Next steps
 
 Now that the Anchore Engine is installed and running head over to [Getting Started](https://github.com/anchore/anchore-engine/wiki/Getting-Started)
