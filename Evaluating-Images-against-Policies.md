@@ -32,4 +32,10 @@ By default only the summary of the evaluation is shown. Passing the `--detail` p
     Gate                   Trigger              Detail                                                                                                                                         Status        
     DOCKERFILECHECK        NOHEALTHCHECK        Dockerfile does not contain any HEALTHCHECK instructions   
     ANCHORESEC             VULNHIGH             HIGH Vulnerability found in package - mount (CVE-2016-2779 - https://security-tracker.debian.org/tracker/CVE-2016-2779)                        stop          
-ANCHORESEC             VULNHIGH             HIGH Vulnerability found in package - libuuid1 (CVE-2016-2779 - https://security-tracker.debian.org/tracker/CVE-2016-2779)                     stop          
+    ANCHORESEC             VULNHIGH             HIGH Vulnerability found in package - libuuid1 (CVE-2016-2779 - https://security-tracker.debian.org/tracker/CVE-2016-2779)                     stop        
+
+In this example we specified library/repo:tag which could be ambiguous. At the time of writing the image Digest for `library/debian:latest` was `sha:256:427752aa.....` however previously different images may have been tagged as `library/debian:latest`. 
+The `--show-history` parameter can be passed to show historic evaluations based on previous images or previous policy bundles.
+
+
+
