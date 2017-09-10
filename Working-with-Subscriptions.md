@@ -41,3 +41,32 @@ Based on the changes made by the upstream providers of CVE data (operating syste
 
 **Note:** A change to the CVE list in a Tag may not trigger a policy status change based on the policy rules configured for an image.
 In the example below the CVE had a unknown severity level which may not be tested by the policy mapped to this image.
+
+# Managing Subscriptions
+
+Subscriptions are managed through the REST API or through the anchore-cli.
+The
+* tag_update    : Tag update
+* policy_eval   : Policy status update
+* vuln_update   : CVE / Vulnerability updated (added/removed/changed)
+
+
+## Listing Subscriptions
+
+Running the `subscription list` command will output a table showing the status of each Tag's subscriptions.
+
+    anchore-cli subscription list
+
+    
+    Tag                                            Subscription Type        Active        
+    docker.io/alpine:latest                        policy_eval              False         
+    docker.io/alpine:latest                        tag_update               True          
+    docker.io/alpine:latest                        vuln_update              False         
+    docker.io/centos:latest                        policy_eval              False         
+    docker.io/centos:latest                        tag_update               True          
+    docker.io/centos:latest                        vuln_update              False   
+
+
+
+
+
