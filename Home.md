@@ -8,7 +8,7 @@ The Anchore Engine can be [integrated](https://github.com/anchore/anchore-engine
 
 The Anchore Engine can be integrated with Kuberenetes using the [image policy webhook](https://kubernetes.io/docs/admin/admission-controllers/#imagepolicywebhook) to ensure that only images that meet your policies will be run.
 
-* Learn out to [install](https://github.com/anchore/anchore-engine/wiki/Installation) and configure Anchore Engine
+* Learn how to [install](https://github.com/anchore/anchore-engine/wiki/Installation) and configure Anchore Engine
 * Read the [getting started guide](https://github.com/anchore/anchore-engine/wiki/Getting-Started) to learn basic commands and start analyzing your images
 
 * [Work with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images) to manage images analyzed by Anchore
