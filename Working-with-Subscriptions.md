@@ -66,6 +66,40 @@ Running the `subscription list` command will output a table showing the status o
     docker.io/centos:latest                        tag_update               True          
     docker.io/centos:latest                        vuln_update              False   
 
+Note: Subscriptions are tied to _registry/repo:tag_ and not to image IDs. 
+
+## Activating Subscriptions
+
+The `subscription activate ` command is used to enable a subscription type for a given image.
+The command takes the following form:
+
+    anchore-cli subscription activate SUBSCRIPTION_TYPE SUBSCRIPTION_KEY
+
+SUBSCRIPTION_TYPE should be either
+* tag_update
+* vuln_update
+* policy_eval
+
+SUBSCRIPTION_KEY should be the name of the subscribed tag. eg. `docker.io/ubuntu:latest`
+
+## Deactivating Subscriptions
+
+The `subscription deactivate ` command is used to disable a subscription type for a given image.
+The command takes the following form:
+
+    anchore-cli subscription deactivate SUBSCRIPTION_TYPE SUBSCRIPTION_KEY
+
+SUBSCRIPTION_TYPE should be either
+* tag_update
+* vuln_update
+* policy_eval
+
+SUBSCRIPTION_KEY should be the name of the subscribed tag. eg. `docker.io/ubuntu:latest`
+
+
+
+
+
 
 
 
