@@ -6,6 +6,9 @@ The Anchore Engine reads policies stored in a _Policy Bundle_ that contain:
 * Whitelists
 * Mappings
 
+The Anchore Engine can store multiple policy bundles but only one bundle can be active at any point in time.
+It is common to store historic bundles to allow previous policies and evaluations to be inspected.
+
 ## Policies
 
 A policy is made up from a set of rules that are used to perform an evaluation a container image. These rules can include checks on security vulnerabilities, package whitelists, blacklists, configuration file contents, presence of credentials in image, manifest changes, exposed ports or any user defined checks. These policies can applied globally or customized for specific images or categories of applications.
@@ -53,6 +56,18 @@ The Anchore Engine can be configured to automatically download policy bundles fr
 To enable automatic policy synchronization refer to the [installation page](https://github.com/anchore/anchore-engine/wiki/Installation) - configuration section 3.
 By default policy bundled will be synchronized every 5 minutes. The update frequency can be configured in the Anchore Engine configuration file `config.yaml` by changing the `services.catalog.cycle_times.policy_bundle_sync.` option.
 
+## Listing Policies
+
+The Anchore Engine may store multiple policy bundles however at a given time only one bundle may be active.
+Policy bundles can be listed using the `policy list command`.
+
+    $ anchore-cli policy list
+    Policy ID                                   Active        Created                    Updated                    
+
+    715a6056-87ab-49fb-abef-f4b4198c67bf        True          2017-09-02T12:33:28        2017-09-02T12:33:28        
+
+    2170857d-b660-4b56-a1a7-06550bf02eb2        False         2017-09-02T12:33:14        2017-09-02T12:33:28   
+    
 
 
 
