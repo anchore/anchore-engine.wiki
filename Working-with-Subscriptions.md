@@ -100,8 +100,8 @@ SUBSCRIPTION_KEY should be the name of the subscribed tag. eg. `docker.io/ubuntu
 
 # WebHook Configuration
 
-Webhooks are 
-
+Webhooks are configured in the Anchore Engine configuration file `config.yaml'
+In the sample configuration file webhooks are disabled (commented) out.
 
     
     webhooks:
@@ -117,7 +117,7 @@ Webhooks are
 
       error_event:
         url: 'http://localhost:9090/error_event/'
-\
+
 
 
 
