@@ -108,17 +108,28 @@ In the sample configuration file webhooks are disabled (commented) out.
       webhook_user: 'user'
       webhook_pass: 'pass'
       ssl_verify: False
+
+The webhooks can, optionally, pass basic credentials to the webhook endpoint, if these are not required the the `webhook_user` and `webhool_pass` entries can be commented out.
+By default TLS/SSL connections will validate the certificate provided. This can be suppressed by uncommenting the `ssl_verify` option.
+
+
       general:
         url: 'http://localhost:9090/general/<notification_type>/<userId>'
+
+If configured, the general webook will receive all notifications (policy_eval, tag_update, vuln_update) for each user.In this case _<notification_type>_ will be replaced by the appropriate type. _<userId>_ will be replaced by the configured user which is, by default, admin.
+eg. http://localhost:9090/general/vuln_update/admin'
+
       policy_eval:
-        url: 'http://localhost:9090/policy_eval/<userId>'
+        url: 'http://localhost:9090/somepath/<userId>'
         webhook_user: 'mehuser'
         webhook_pass: 'mehpass'
+
+Specific endpoints for each event type can be configured, for example an endpoint for policy_eval notifications. In these cases the url, username, password and SSL/TLS verification can be specified. 
 
       error_event:
         url: 'http://localhost:9090/error_event/'
 
-
+This webook, if configured, will send a webhook if any FATAL system events are logged.
 
 
 
