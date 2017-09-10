@@ -69,6 +69,21 @@ Policy bundles can be listed using the `policy list command`.
     2170857d-b660-4b56-a1a7-06550bf02eb2        False         2017-09-02T12:33:14        2017-09-02T12:33:28   
     
 
+Each policy has a unique ID that will be reference in policy evaluation reports.
+**Note:** Times are reported in UTC.
+
+
+## Viewing Policies
+
+Using the `policy get` command summary or detailed information about a policy can be retrieved.
+The policy is referenced using its unique id.
+
+    $ policy get 715a6056-87ab-49fb-abef-f4b4198c67bf
+
+    Policy ID: 715a6056-87ab-49fb-abef-f4b4198c67bf
+    Active: True
+    Created: 2017-09-03T12:33:28
+    Updated: 2017-09-03T12:33:28
 
 
 
