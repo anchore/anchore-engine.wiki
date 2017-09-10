@@ -33,9 +33,11 @@ Changes in data within these feed may change the policy status, such as adding a
 
 ## Vulnerability / CVE update
 This class of notification is triggered if the list of CVEs or other security vulnerabilities in the image changes.
-Anchore
-In the following example a user was subscribed to the library/nginx:latest tag.
-On the 12th of July 2017 a new vulnerability was added to the Debian 9 vulnerability feed which matched a package in the library/nginx:latest image, triggering the email notification.
+
+For example, a user was subscribed to the library/nginx:latest tag.
+On the 12th of September 2017 a new vulnerability was added to the Debian 9 vulnerability feed which matched a package in the library/nginx:latest image, triggering the email notification.
+
 Based on the changes made by the upstream providers of CVE data (operating system vendors and NIST) CVEs may be added, removed or modified – for example a CVE initially marked as severity level Unknown may be upgraded to a higher severity level.
-Note: A change to the CVE list in a Tag may not trigger a policy status change based on the policy rules configured for an image.
+
+**Note:** A change to the CVE list in a Tag may not trigger a policy status change based on the policy rules configured for an image.
 In the example below the CVE had a unknown severity level which may not be tested by the policy mapped to this image.
