@@ -112,4 +112,4 @@ A policy marked as _active_ cannot be deleted, another policy has to be marked a
 
 ## Next steps
 
-Now that the Anchore Engine is installed and running head over to [Getting Started](https://github.com/anchore/anchore-engine/wiki/Getting-Started)
+[Evaluate](https://github.com/anchore/anchore-engine/wiki/Evaluating-Images-against-Policies) your images against the configured policies.
