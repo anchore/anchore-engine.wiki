@@ -49,6 +49,8 @@ Policy bundles can be created manually or downloaded from the Anchore Navigator.
 
     anchore-cli policy add /path/to/policy/bundle.json
 
+**Note:** Adding a policy bundle will automatically set the bundle to be active.
+
 ## Adding Policies from the Anchore Navigator
 
 The Anchore Engine can be configured to automatically download policy bundles from the Anchore Navigator. Once configured any changes made to policies, whitelists or mappings will be synchronized to the Anchore Engine.
@@ -70,12 +72,13 @@ Policy bundles can be listed using the `policy list command`.
     
 
 Each policy has a unique ID that will be reference in policy evaluation reports.
+
 **Note:** Times are reported in UTC.
 
 
 ## Viewing Policies
 
-Using the `policy get` command summary or detailed information about a policy can be retrieved.
+Using the `policy get` command, summary or detailed information about a policy can be retrieved.
 The policy is referenced using its unique id.
 
     $ policy get 715a6056-87ab-49fb-abef-f4b4198c67bf
@@ -85,7 +88,23 @@ The policy is referenced using its unique id.
     Created: 2017-09-03T12:33:28
     Updated: 2017-09-03T12:33:28
 
+The policy bundle can be downloaded in JSON format by passing the `--detail` parameter.
 
+ $ anchore-cli policy get 715a6056-87ab-49fb-abef-f4b4198c67bf --detail > policybundle.json
 
+## Activating Policies
 
+The `policy activate` command can be used to activate a policy bundle.
+The policy bundle is referenced using its unique id which can be retrieved using the `policy list` command.
 
+    $ anchore-cli policy activate 2170857d-b660-4b56-a1a7-06550bf02eb2
+
+**Note:** If the Anchore Engine has been configured to automatically synchronize policy bundles from the Anchore Navigator then the active policy may be overridden automatically during the next sync.
+
+## Deleting Policies
+
+Policies can be deleted from the Anchore Engine using the `policy del` command
+The policy is referenced using its unique id.
+A policy marked as _active_ cannot be deleted, another policy has to be marked active before deleting the currently active policy.
+
+    $ anchore-cli policy del 715a6056-87ab-49fb-abef-f4b4198c67bf
