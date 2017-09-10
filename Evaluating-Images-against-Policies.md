@@ -37,5 +37,12 @@ By default only the summary of the evaluation is shown. Passing the `--detail` p
 In this example we specified library/repo:tag which could be ambiguous. At the time of writing the image Digest for `library/debian:latest` was `sha:256:427752aa.....` however previously different images may have been tagged as `library/debian:latest`. 
 The `--show-history` parameter can be passed to show historic evaluations based on previous images or previous policy bundles.
 
+If the image to be evaluated is specified by Image ID or Image Digest then the `--tag` parameter must be added.
+Policies are mapped to images based on registry/repo:tag so since an Image ID may may to multiple different _names_ we must specify the name user in the evaluation.
+
+For example
+
+    $ anchore-cli evaluate check d95f2513bdd2d94fd0c85ffd49cd024c0dda0fcd2862498f94e9553470fd08c2 --tag=docker.io/library/cassandra:latest
+
 
 
