@@ -38,7 +38,7 @@ The `image add` command instructs the Anchore Engine to pull(download) and analy
     anchore-cli image add docker.io/library/alpine:latest
 
 The Anchore Engine will attempt to retrieve metadata about the image from the Docker registry and if successful will initiate a pull of the image and queue the image for analysis.
-The command woull output details about the image including the image digest, image ID, and full name of the image.
+The command will output details about the image including the image digest, image ID, and full name of the image.
 
     Image Digest: sha256:96edf37370df96d2a4ee1715cc5c7820a0ec6286551a927981ed50f0273d9b43
     Analysis Status: not_analyzed
