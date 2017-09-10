@@ -108,3 +108,8 @@ The policy is referenced using its unique id.
 A policy marked as _active_ cannot be deleted, another policy has to be marked active before deleting the currently active policy.
 
     $ anchore-cli policy del 715a6056-87ab-49fb-abef-f4b4198c67bf
+
+
+## Next steps
+
+Now that the Anchore Engine is installed and running head over to [Getting Started](https://github.com/anchore/anchore-engine/wiki/Getting-Started)
