@@ -6,7 +6,7 @@ Using the Anchore Engine, container images can be downloaded from Docker V2 comp
 
 The Anchore Engine can be [integrated](https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration) into CI/CD pipelines such as Jenkins to secure your CI/CD pipeline by adding image scanning including not just CVE based security scans but policy based scans that can include checks around security, compliance and operational best practices. 
 
-The Anchore Engine can be integrated with Kuberenetes using the [image policy webhook](https://kubernetes.io/docs/admin/admission-controllers/#imagepolicywebhook) to ensure that only images that meet your policies will be run.
+The Anchore Engine can be integrated with Kubernetes using the [image policy webhook](https://kubernetes.io/docs/admin/admission-controllers/#imagepolicywebhook) to ensure that only images that meet your policies will be run.
 
 * Learn how to [install](https://github.com/anchore/anchore-engine/wiki/Installation) and configure Anchore Engine
 * Read the [getting started guide](https://github.com/anchore/anchore-engine/wiki/Getting-Started) to learn basic commands and start analyzing your images
