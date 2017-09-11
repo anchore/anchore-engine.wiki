@@ -1,6 +1,6 @@
 # Overview
 
-The Anchore CLI is published as a Python Package that can be installed form source from the Python [PyPI](https://pypi.python.org/pypi) package repository.
+The Anchore CLI is published as a Python Package that can be installed from source from the Python [PyPI](https://pypi.python.org/pypi) package repository.
 
 
 ## Installing Anchore CLI on CentOS and Red Hat Enterprise Linux
