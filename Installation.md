@@ -8,6 +8,8 @@ The Anchore Engine requires a single volume used to store configuration informat
 
 Anchore Engine can be run manually, using Docker Compose, Kubernetes or any container orchestration platform.
 
+Note: In the example configuration /root/aevolume is used to hold the Anchore Engine data and configuration. Any directory can be chosen by the user. Ensure that if the default is changed from /root/aevolume that the corresponding entries in docker-compose.yaml or in the docker run command lines are updated.
+
 ## Configuration 
 
 1. Create a directory to expose as a volume containing Anchore Engine configuration files
