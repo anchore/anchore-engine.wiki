@@ -1,6 +1,6 @@
 The Anchore Engine is an open source project that provides a centralized service for inspection, analysis and certification of container images. The Anchore engine is provide as a Docker container image that can be run standalone or on an orchestration platform such as Kubernetes, Docker Swarm, Rancher or Amazon ECS.
 
-The Anchore engine can be accessed directly through a RESTful API or via the Anchore [CLI](https://github.com/anchore/anchore-cli).  
+The Anchore engine can be accessed directly through a RESTful [API](https://github.com/anchore/anchore-engine/wiki/Accessing-the-Anchore-Engine-API) or via the Anchore [CLI](https://github.com/anchore/anchore-cli).  
 
 Using the Anchore Engine, container images can be downloaded from Docker V2 compatible container registries, analyzed and evaluated against user defined policies. The Anchore Engine can integrate with Anchore's [Navigator](https://anchore.io) service allowing you to define policies and whitelists using a graphical editor that are automatically synchronized to the Anchore Engine. 
 
