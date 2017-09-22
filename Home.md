@@ -18,6 +18,8 @@ The Anchore Engine can be integrated with Kubernetes using the [image policy web
 * [Integrating with Jenkins](https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration) to secure your CI/CD pipeline
 * Manage image [subscriptions](https://github.com/anchore/anchore-engine/wiki/Working-with-Subscriptions) to receive notifications when images are updated, vulnerabilities are detected or an image's policy status is updated.
 
+* Browse the REST API on [SwaggerHub](https://app.swaggerhub.com/apis/anchore/anchore-engine/0.1.0)
+
 To get in touch with us for help or to contribute please go to the [Contact Anchore](https://github.com/anchore/anchore-engine/wiki/Contacting-Anchore) page or head over to [Slack](https://anchore.com/opensource/community/#slack)
 
 
