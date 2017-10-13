@@ -31,10 +31,9 @@ For example the policy applied to a web facing service may have different securi
 
 # Creating Policies.
 
-The Anchore Engine includes a default policy that performs basic CVE checks. More advanced policies can be created using the [Anchore Navigator](https://anchore.io).
-Anchore Navigator is a service that provides image discovery, analysis and basic notifications for free. A paid tier opens up other features such as a support for private repositories and more advanced notifications.
-
-The Policy Editor is currently a paid feature of the Navigator however the policy editor will be added to the free tier in October. Until then a free trial can be started, without requiring a credit card, which will open up the paid features such as the policy editor for 30 days until, by which time the Policy Editor will be opened up for use for the free tier.
+The Anchore Engine includes a default policy that performs basic CVE checks. More advanced policies can be created using the [Anchore Cloud Service](https://anchore.io).
+Anchore Cloud is a service that provides image discovery, analysis, and basic notifications for free. 
+With the free Anchore Cloud service, the Policy Editor can be used to create policies that can either be downloaded and imported into the Anchore engine or allow for the policies to be automatically synchronized by the engine. 
 
 Help for the Policy Editor can be found in the [online documentation](https://anchore.com/docs/).
 
@@ -45,15 +44,15 @@ Policies can be managed using the REST API or the `anchore-cli policy` command.
 ## Adding Policies from CLI
 
 The `anchore-cli` tool allows you to upload policy bundles to the Anchore Engine.
-Policy bundles can be created manually or downloaded from the Anchore Navigator. See: [Policy Editor](https://anchore.com/docs/policies/)
+Policy bundles can be created manually or downloaded from the Anchore Cloud. See: [Policy Editor](https://anchore.com/docs/policies/)
 
     anchore-cli policy add /path/to/policy/bundle.json
 
 **Note:** Adding a policy bundle will automatically set the bundle to be active.
 
-## Adding Policies from the Anchore Navigator
+## Adding Policies from the Anchore Cloud
 
-The Anchore Engine can be configured to automatically download policy bundles from the Anchore Navigator. Once configured any changes made to policies, whitelists or mappings will be synchronized to the Anchore Engine.
+The Anchore Engine can be configured to automatically download policy bundles from the Anchore Cloud. Once configured any changes made to policies, whitelists or mappings will be synchronized to the Anchore Engine.
 
 To enable automatic policy synchronization refer to the [installation page](https://github.com/anchore/anchore-engine/wiki/Installation) - configuration section 3.
 By default policy bundled will be synchronized every 5 minutes. The update frequency can be configured in the Anchore Engine configuration file `config.yaml` by changing the `services.catalog.cycle_times.policy_bundle_sync.` option.
@@ -99,7 +98,7 @@ The policy bundle is referenced using its unique id which can be retrieved using
 
     $ anchore-cli policy activate 2170857d-b660-4b56-a1a7-06550bf02eb2
 
-**Note:** If the Anchore Engine has been configured to automatically synchronize policy bundles from the Anchore Navigator then the active policy may be overridden automatically during the next sync.
+**Note:** If the Anchore Engine has been configured to automatically synchronize policy bundles from the Anchore Cloud then the active policy may be overridden automatically during the next sync.
 
 ## Deleting Policies
 
