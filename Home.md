@@ -2,7 +2,7 @@ The Anchore Engine is an open source project that provides a centralized service
 
 The Anchore engine can be accessed directly through a RESTful [API](https://github.com/anchore/anchore-engine/wiki/Accessing-the-Anchore-Engine-API) or via the Anchore [CLI](https://github.com/anchore/anchore-cli).  
 
-Using the Anchore Engine, container images can be downloaded from Docker V2 compatible container registries, analyzed and evaluated against user defined policies. The Anchore Engine can integrate with Anchore's [Navigator](https://anchore.io) service allowing you to define policies and whitelists using a graphical editor that are automatically synchronized to the Anchore Engine. 
+Using the Anchore Engine, container images can be downloaded from Docker V2 compatible container registries, analyzed and evaluated against user defined policies. The Anchore Engine can integrate with Anchore's [Cloud](https://anchore.io) service allowing you to define policies and whitelists using a graphical editor that are automatically synchronized to the Anchore Engine. 
 
 The Anchore Engine can be [integrated](https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration) into CI/CD pipelines such as Jenkins to secure your CI/CD pipeline by adding image scanning including not just CVE based security scans but policy based scans that can include checks around security, compliance and operational best practices. 
 
