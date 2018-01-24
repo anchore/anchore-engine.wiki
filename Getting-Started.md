@@ -25,6 +25,16 @@ Rather than passing these parameters for every call to the cli they can be store
     ANCHORE_CLI_USER=admin
     ANCHORE_CLI_PASS=foobar
 
+Or the credentials can be stored in a configuration file stored in the user's home directory.
+The file should be stored in the following location: $HOME/.anchore/credentials.yaml
+
+    default:
+            ANCHORE_CLI_USER: 'admin'
+            ANCHORE_CLI_PASS: 'foobar'
+            ANCHORE_CLI_URL: 'http://localhost:8228/v1'
+
+
+
 All examples in the documentation will presume that the environment variables has been configured with the appropriate URL, username and password.
 
 ## Anchore Engine Initialization
