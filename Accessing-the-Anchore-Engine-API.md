@@ -4,7 +4,7 @@ The Anchore Engine can be accessed through a [CLI](https://github.com/anchore/an
 The API has been documented using the OpenAPI Specification (AKA Swagger) and the source can be found in the 
 [swagger.yaml](https://github.com/anchore/anchore-engine/blob/master/anchore_engine/services/apiext/swagger/swagger.yaml) document within the external API service.
 
-You can also browse our API on [SwaggerHub](https://app.swaggerhub.com/apis/anchore/anchore-engine/0.1.0)
+You can also browse our API on [SwaggerHub](https://app.swaggerhub.com/apis/anchore/anchore-engine/0.1.2)
 
 
 The JSON definition for the API can be downloaded from a running Anchore Engine service at the following URI: **{servername:port}/v1/swagger.json** 
