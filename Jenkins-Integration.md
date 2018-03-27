@@ -1,1 +1,0 @@
-For integration with Jenkins CI/CD please refer to the Jenkins Plugin [Documentation](https://github.com/anchore/anchore/wiki/Anchore-and-Jenkins-Integration)
