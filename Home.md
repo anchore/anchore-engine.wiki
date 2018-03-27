@@ -1,25 +1,86 @@
-The Anchore Engine is an open source project that provides a centralized service for inspection, analysis and certification of container images. The Anchore engine is provide as a Docker container image that can be run standalone or on an orchestration platform such as Kubernetes, Docker Swarm, Rancher or Amazon ECS.
+Anchore Engine
+The Anchore Engine is an open source project that provides a centralized service for inspection, analysis and certification of container images. The Anchore engine is provided as a Docker container image that can be run standalone or on an orchestration platform such as Kubernetes, Docker Swarm, Rancher or Amazon ECS.
 
-The Anchore engine can be accessed directly through a RESTful [API](https://github.com/anchore/anchore-engine/wiki/Accessing-the-Anchore-Engine-API) or via the Anchore [CLI](https://github.com/anchore/anchore-cli).  
+The Anchore engine can be accessed directly through a RESTful API or via the Anchore CLI.
 
-Using the Anchore Engine, container images can be downloaded from Docker V2 compatible container registries, analyzed and evaluated against user defined policies. The Anchore Engine can integrate with Anchore's [Cloud](https://anchore.io) service allowing you to define policies and whitelists using a graphical editor that are automatically synchronized to the Anchore Engine. 
+Using the Anchore Engine, container images can be downloaded from Docker V2 compatible container registries, analyzed and evaluated against user defined policies. The Anchore Engine can integrate with Anchore's Navigator service allowing you to define policies and whitelists using a graphical editor that are automatically synchronized to the Anchore Engine.
 
-The Anchore Engine can be [integrated](https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration) into CI/CD pipelines such as Jenkins to secure your CI/CD pipeline by adding image scanning including not just CVE based security scans but policy based scans that can include checks around security, compliance and operational best practices. 
+Installation
+The Anchore Engine is distributed as a Docker Image available from DockerHub.
 
-The Anchore Engine can be integrated with Kubernetes using the [image policy webhook](https://kubernetes.io/docs/admin/admission-controllers/#imagepolicywebhook) to ensure that only images that meet your policies will be run.
+A PostgreSQL database is required to provide persistent storage for the Anchore Engine.
 
-* Learn how to [install](https://github.com/anchore/anchore-engine/wiki/Installation) and configure Anchore Engine
-* Read the [getting started guide](https://github.com/anchore/anchore-engine/wiki/Getting-Started) to learn basic commands and start analyzing your images
+The Anchore Engine requires a single volume used to store configuration information and optionally certificates for TLS.
 
-* [Work with Images](https://github.com/anchore/anchore-engine/wiki/Working-with-Images) to manage images analyzed by Anchore
-* Inspecting image [contents](https://github.com/anchore/anchore-engine/wiki/Inspecting-Image-Content) such as operating system packages, files and software libraries.
-* Report on [vulnerabilities](https://github.com/anchore/anchore-engine/wiki/Security-Vulnerability-Reporting) found within your images.
-* [Work with Policies](https://github.com/anchore/anchore-engine/wiki/Working-with-Policies)
-* [Integrating with Jenkins](https://github.com/anchore/anchore-engine/wiki/Jenkins-Integration) to secure your CI/CD pipeline
-* Manage image [subscriptions](https://github.com/anchore/anchore-engine/wiki/Working-with-Subscriptions) to receive notifications when images are updated, vulnerabilities are detected or an image's policy status is updated.
+Anchore Engine can be run manually, using Docker Compose, Kubernetes or any container orchestration platform.
 
-* Browse the REST API on [SwaggerHub](https://app.swaggerhub.com/apis/anchore/anchore-engine/0.1.0)
+Configuration
+Create a directory to expose as a volume containing Anchore Engine configuration files
+mkdir -p /root/aevolume/config
 
-To get in touch with us for help or to contribute please go to the [Contact Anchore](https://github.com/anchore/anchore-engine/wiki/Contacting-Anchore) page or head over to [Slack](https://anchore.com/opensource/community/#slack)
+Download the sample configuration file config.yaml from the scripts/docker-compose directory of the github project and save into the directory created in step #1
 
+Edit the config.yaml file to specify your email and password for the admin user. If you have a login for the Anchore Navigator uncomment the configuration options in the external_service_auths section and add your username and password to the auth parameter. This will configure the Anchore Engine to automatically synchronize policy bundles containing policies, whitelists and mappings from the Anchore Navigator.
 
+    credentials:
+      default_user: 'admin'
+      users:
+         admin:
+           password: 'foobar'
+           email: 'admin@myemail.com'
+           external_service_auths:
+           #  anchoreio:
+           #    anchorecli:
+           #      auth: 'myanchoreiouser:myanchoreiopass'
+           #auto_policy_sync: True
+Create a directory to expose as a volume for PostgreSQL data
+mkdir -p /root/aevolume/db/
+
+Running Anchore Engine using Docker Compose
+To run Anchore Engine using Docker Compose the following additional steps must be performed:
+
+Download the docker-compose.yaml file from the scripts/docker-compose directory of the github project.
+
+[Optional] If running on Red Hat Enterprise Linux or CentOS with SELinux enabled: The anchore-engine container needs to be run in in privileged mode to allow access to the Docker Socket. Edit docker-compose.yaml to remove the comment (#) from the privileged: true configuration parameter.
+
+Run docker-compose pull to instruct Docker to download the required container images from DockerHub.
+
+To start Anchore Engine run docker-compose up -d
+
+To stop the Anchore Engine run docker-compose down
+
+Getting Started
+Anchore Engine is using the Anchore CLI.
+
+The Anchore CLI can be installed using the Python pip command. See Anchore CLI installation instructions.
+
+By default the Anchore CLI will try to connect to the Anchore Engine at http://localhost/v1 with no authentication. The username, password and URL for the server can be passed to the Anchore CLI as command line arguments.
+
+--u   TEXT   Username     eg. admin
+--p   TEXT   Password     eg. foobar
+--url TEXT   Service URL  eg. http://localhost:8228/v1
+Rather than passing these parameters for every call to the cli they can be stores as environment variables.
+
+ANCHORE_CLI_URL=http://myserver.example.com:8228/v1
+ANCHORE_CLI_USER=admin
+ANCHORE_CLI_PASS=foobar
+Add an image to the Anchore Engine
+
+anchore-cli image add docker.io/library/debian:latest
+List images analyzed by the Anchore Engine
+
+anchore-cli image list
+Get a specific image and see when its status goes to analyzed
+
+anchore-cli image get docker.io/library/debian:latest
+Perform a vulnerability scan on an image
+
+anchore-cli image vuln docker.io/library/debian:latest os
+List operating system packages present in an image
+
+anchore-cli image content docker.io/library/debian:latest os
+Subscribe to receive webhook notifications when new CVEs are added to an update
+
+anchore-cli subscription activate vuln_update docker.io/library/debian:latest
+More Information
+For further details on use of the Anchore CLI with the Anchore Engine please refer to the Anchore Engine Documentation
